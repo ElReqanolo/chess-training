@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light dark;
+  --grund: light-dark(#f0f4f2, #0f1614);
+  --linie: light-dark(#c2cfc9, #35443e);
+  --text: light-dark(#11201b, #e7efeb);
+  --leise: light-dark(#50615a, #a0b2aa);
+  --akzent: light-dark(#0b5f57, #63cbbb);
+  --auf-akzent: light-dark(#ffffff, #06221e);
+  --gefahr: light-dark(#b92c17, #ff8f7a);
+  font: 17px/1.5 system-ui, sans-serif;
+  color: var(--text);
+  background: var(--grund);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { max-width: 1040px; margin: 0 auto; padding: 0 16px 24px; }
+h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.15; }
+h2 { margin: 0 0 8px; font-size: 1.1rem; }
+p { margin: 0 0 12px; max-width: 62ch; }
+a { color: var(--akzent); }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+button, input, select { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 0; background: none; color: inherit; font: inherit; }
+option { background: var(--grund); }
+button { cursor: pointer; }
+.haupt, .knopf { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); font-weight: 600; }
+.knopf { display: inline-block; margin-bottom: 12px; padding: 9px 14px; text-decoration: none; }
+body > header { display: flex; justify-content: space-between; margin-bottom: 20px; border-bottom: 1px solid var(--linie); }
+body > header a { padding: 12px 0; font-weight: 700; text-decoration: none; }
+footer, #zaehler, #apphinweis, small { color: var(--leise); font-size: 0.88rem; }
+footer { margin-top: 40px; }
+section { margin-top: 32px; }
+
+#meilensteine { margin: 0; padding: 0; list-style: none; counter-reset: m; }
+#meilensteine a { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: 0 12px; padding: 12px 0; border-top: 1px solid var(--linie); color: inherit; text-decoration: none; counter-increment: m; }
+#meilensteine a::before { content: counter(m); display: grid; place-items: center; height: 2.4rem; border: 1.5px solid var(--linie); font-weight: 700; }
+#meilensteine a.fertig::before { content: '✓'; background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+#meilensteine a:hover b { text-decoration: underline; }
+#meilensteine a.dran b::after { content: 'Hier weiter'; margin-left: 10px; color: var(--akzent); font-size: 0.88rem; }
+
+#profil { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#wertung { margin-top: 12px; }
+#wertung dl { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
+#wertung dt { color: var(--leise); font-size: 0.88rem; }
+#wertung dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+
+#uebung { display: grid; gap: 20px; }
+#brett { display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr)); width: 100%; max-width: min(560px, calc(100dvh - 90px)); aspect-ratio: 1; touch-action: manipulation; }
+#brett button { position: relative; min-width: 0; min-height: 0; padding: 0; border: 0; background: #e6e8dc; color: #2f5049; }
+#brett button.dunkel { background: #6f9a8f; color: #fff; }
+#brett button.letzter { background: #e9d98a; }
+#brett button.dunkel.letzter { background: #c4b25a; color: #2f5049; }
+#brett button.gewaehlt { box-shadow: inset 0 0 0 4px #b92c17; }
+#brett button.tipp { box-shadow: inset 0 0 0 4px #17408d; }
+#brett button.ziel::after { content: ''; position: absolute; inset: 36%; border-radius: 50%; background: #11201b99; }
+#brett button.ziel.besetzt::after { inset: 4%; border: 4px solid #11201b99; background: none; }
+#brett button:focus-visible { z-index: 1; outline-offset: -3px; outline-color: #11201b; }
+#brett svg, #umwandlung svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+#brett i { position: absolute; font: 600 0.65rem/1 system-ui; }
+#brett .reihe { top: 3px; left: 3px; }
+#brett .linie { right: 3px; bottom: 3px; }
+#theorie { margin-bottom: 12px; }
+#theorie summary { cursor: pointer; padding: 8px 0; color: var(--akzent); font-weight: 600; }
+#frage { font-size: 1.15rem; font-weight: 600; }
+#meldung { min-height: 1.5em; }
+#meldung.fehler { color: var(--gefahr); }
+#wahl, .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+#verlauf { color: var(--leise); }
+#umwandlung { border: 1.5px solid var(--linie); background: #a9c2ba; }
+#umwandlung[open] { display: flex; gap: 8px; }
+#umwandlung button { width: 64px; height: 64px; padding: 4px; }
+@media (min-width: 820px) {
+  #uebung { grid-template-columns: 560px 1fr; gap: 32px; }
+}

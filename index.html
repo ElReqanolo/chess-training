@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Schach lernen in acht Meilensteinen, mit Übungen und einem Computergegner.">
+<title>Schach-Trainer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header><a href="#">Schach-Trainer</a><a href="#/spiel">Freie Partie</a></header>
+<main id="liste">
+  <h1>Acht Meilensteine</h1>
+  <p id="stand"></p>
+  <ol id="meilensteine"></ol>
+  <section>
+    <h2>Alltags-App</h2>
+    <a class="knopf" id="uebertragen" hidden>In Alltags-App übernehmen</a>
+    <p id="apphinweis"></p>
+  </section>
+  <section>
+    <h2>chess.com</h2>
+    <form id="profil">
+      <label for="name">Benutzername</label>
+      <input id="name" required pattern="[A-Za-z0-9_\-]{3,25}" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button>Anzeigen</button>
+    </form>
+    <div id="wertung" role="status"></div>
+  </section>
+</main>
+<main id="uebung" hidden>
+  <div id="brett" role="group" aria-label="Schachbrett, mit den Pfeiltasten bewegen"></div>
+  <div id="tafel">
+    <h1 id="titel"></h1>
+    <p id="zaehler"></p>
+    <p id="frage"></p>
+    <p id="meldung" role="status"></p>
+    <div id="wahl" hidden>
+      <label>Stufe <select id="stufe"><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Schwer</option></select></label>
+      <label>Du spielst <select id="farbe"><option value="w">Weiß</option><option value="b">Schwarz</option></select></label>
+    </div>
+    <div class="knoepfe">
+      <button id="weiter" class="haupt" hidden>Weiter</button>
+      <button id="tipp">Tipp</button>
+      <button id="zurueck">Zug zurück</button>
+      <button id="neu">Neu starten</button>
+    </div>
+    <p id="verlauf"></p>
+    <details id="theorie"><summary>Erklärung</summary><p></p></details>
+  </div>
+</main>
+<dialog id="umwandlung" aria-label="Figur für die Umwandlung wählen"></dialog>
+<footer>Figuren: Cburnett und Rfc1394, Wikimedia Commons, CC BY-SA 3.0. Regeln: chess.js.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
