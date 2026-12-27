@@ -1,10 +1,28 @@
+import { AUFGABEN } from './aufgaben.js'
+
 /**
  * Die Meilensteine. Ihre Kennungen kennt auch die Alltags-App (shared/schach.ts dort), deshalb nicht umbenennen.
  *
  * Aufgaben: `schritte` sind [Frage, Zug, Antwort des Gegners]. `matt: n` nimmt jeden Zug an, der in n Zügen Matt erzwingt.
+ * `streng: true` am Meilenstein: Es zählt nur, was ohne Fehler und Tipp gelöst ist.
  * `partie: stufe` ist ein Spiel gegen den Computer, das mit Matt gewonnen werden muss.
  */
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
+
+const taktik = (stufe, theorie) => ({
+  id: `taktik${stufe}`,
+  titel: `Taktik auf Stufe ${stufe}`,
+  theorie: `${theorie} Hier zählt nur, was du ohne Fehler und ohne Tipp löst. Alles andere kommt später noch einmal.`,
+  streng: true,
+  aufgaben: AUFGABEN[stufe].map(([kennung, fen, loesung, wertung, thema]) => {
+    const zuege = loesung.split(' ')
+    return {
+      fen,
+      schritte: zuege.flatMap((zug, i) => (i % 2 ? [] : [[i ? 'Und weiter?' : 'Finde den besten Zug.', zug, zuege[i + 1]]])),
+      danach: `Thema: ${thema}. Wertung ${wertung}, Lichess-Aufgabe ${kennung}.`,
+    }
+  }),
+})
 
 export const MEILENSTEINE = [
   {
@@ -138,4 +156,16 @@ export const MEILENSTEINE = [
       'Prüfe vor jedem Zug zwei Dinge: Was droht der Gegner, und steht nach meinem Zug etwas ungedeckt? Wenn du Material vorne liegst, tausche Figuren ab.',
     aufgaben: [{ fen: START, partie: 2, frage: 'Gewinne eine ganze Partie gegen den Computer auf Stufe Mittel.', danach: 'Du hast den Computer besiegt.' }],
   },
+  taktik(1400, 'Ab hier verrät dir niemand mehr, worum es geht. Geh immer in derselben Reihenfolge vor: Schachs, Schlagzüge, Drohungen. Rechne die ganze Folge zu Ende, bevor du ziehst.'),
+  taktik(1600, 'Prüfe bei jeder Idee die beste Antwort des Gegners, nicht die, die du dir wünschst. Klappt ein Zug fast, such nach einer anderen Reihenfolge.'),
+  {
+    id: 'partie3',
+    titel: 'Den Computer auf Schwer schlagen',
+    theorie:
+      'Stell dir vor jedem Zug die Frage, was der Computer schlagen kann. Er bestraft jede ungedeckte Figur, plant aber nicht weit voraus. Liegst du vorne, tausche Figuren und geh ins Endspiel.',
+    aufgaben: [{ fen: START, partie: 3, frage: 'Gewinne eine ganze Partie gegen den Computer auf Stufe Schwer.', danach: 'Du hast die höchste Stufe besiegt.' }],
+  },
+  taktik(1800, 'Oft ist der stärkste Zug kein Schach. Such auch nach stillen Zügen, die eine Drohung aufbauen, gegen die nichts hilft.'),
+  taktik(2000, 'Nimm dir für jede Aufgabe mehrere Minuten. Vergleiche mindestens zwei Kandidaten, bevor du dich festlegst.'),
+  taktik(2200, 'Diese Aufgaben sind auch für starke Vereinsspieler schwer. Rechne jede Folge bis zu einer ruhigen Stellung durch.'),
 ]

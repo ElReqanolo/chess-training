@@ -193,14 +193,15 @@ function gleich(aktion, ms = 500) {
 
 function pruefe(san) {
   const { a, schritt } = lauf
-  const richtig = a.matt ? erzwungen(chess, a.matt - schritt) : a.schritte[schritt][1] === san
+  const richtig = a.matt ? erzwungen(chess, a.matt - schritt) : chess.isCheckmate() || a.schritte[schritt][1] === san
   if (!richtig) {
+    lauf.unsauber = true
     melde(`${deutsch(san)} ist hier nicht der gesuchte Zug.${chess.isStalemate() ? ' Das wäre patt.' : ''}`, true)
     gleich(() => chess.undo(), 900)
     return zeichne()
   }
   lauf.schritt++
-  const antwort = a.matt ? !chess.isCheckmate() && chess.moves()[0] : a.schritte[schritt][2]
+  const antwort = !chess.isCheckmate() && (a.matt ? chess.moves()[0] : a.schritte[schritt][2])
   if (!antwort) return fertig()
   melde('Richtig.')
   zeichne()
@@ -213,6 +214,7 @@ const zeigeFrage = () => ($('frage').textContent = lauf.a.schritte?.[lauf.schrit
 
 $('tipp').onclick = () => {
   if (!amZug()) return
+  lauf.unsauber = true
   const { a, schritt } = lauf
   const zug = chess.moves({ verbose: true }).find((z) => {
     if (!a.matt) return z.san === a.schritte[schritt][1]
@@ -230,10 +232,11 @@ $('tipp').onclick = () => {
 function fertig() {
   const { m, i, a } = lauf
   lauf.fertig = true
-  geloest[m.id] = [...new Set([...(geloest[m.id] ?? []), i])]
+  const zaehlt = !m.streng || !lauf.unsauber
+  if (zaehlt) geloest[m.id] = [...new Set([...(geloest[m.id] ?? []), i])]
   merke('geloest', geloest)
-  let text = `Gelöst. ${a.danach}`
-  if (!geschafft[m.id] && geloest[m.id].length === m.aufgaben.length) {
+  let text = `Gelöst${zaehlt ? '' : ', aber mit Fehler oder Tipp. Die Aufgabe kommt später noch einmal'}. ${a.danach}`
+  if (!geschafft[m.id] && geloest[m.id]?.length === m.aufgaben.length) {
     geschafft[m.id] = new Date().toLocaleDateString('sv')
     merke('geschafft', geschafft)
     text += ` Meilenstein „${m.titel}“ geschafft!`
@@ -254,7 +257,7 @@ $('weiter').onclick = () => {
 
 function starte(teile, fen) {
   chess = new Chess(fen)
-  lauf = { m: null, i: 0, a: null, schritt: 0, ich: chess.turn(), stufe: 0, wartet: false, fertig: false, ...teile }
+  lauf = { m: null, i: 0, a: null, schritt: 0, ich: chess.turn(), stufe: 0, wartet: false, fertig: false, unsauber: false, ...teile }
   gewaehlt = null
   gedreht = lauf.ich === 'b'
   fokus = gedreht ? 'e7' : 'e2'
@@ -315,7 +318,13 @@ $('zurueck').onclick = () => {
   gewaehlt = null
   nachZug()
 }
-$('neu').onclick = () => (lauf.m ? starteAufgabe(lauf.m, lauf.i) : starteFrei())
+$('neu').onclick = () => {
+  if (!lauf.m) return starteFrei()
+  const { unsauber } = lauf
+  starteAufgabe(lauf.m, lauf.i)
+  // Sonst ließe sich ein Fehler durch Neustarten wegwischen.
+  lauf.unsauber = unsauber
+}
 
 // ---- Seiten ----
 function oeffne() {
